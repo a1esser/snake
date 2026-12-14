@@ -2,6 +2,7 @@
 #define SNAKE_FIELD_HPP
 
 #include "base-types.hpp"
+#include "snake.hpp"
 
 class Field {
 public:
@@ -9,7 +10,7 @@ public:
 
     bool isWall(Point pos) const;
     bool eatFoodAt(Point pos);
-    void spawnFood();
+    void spawnFood(const Snake& snake);
 
     int getWidth() const;
     int getHeight() const;

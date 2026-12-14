@@ -20,6 +20,7 @@ public:
 
     bool isPaused() const;
     bool isGameOver() const;
+    bool isWin() const;
 
     const Field& getField() const;
     const Snake& getSnake() const;

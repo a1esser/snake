@@ -1,5 +1,5 @@
-#ifndef TETRIS_BESTSCORE_HPP
-#define TETRIS_BESTSCORE_HPP
+#ifndef SNAKE_BESTSCORE_HPP
+#define SNAKE_BESTSCORE_HPP
 
 #include "game.hpp"
 #include <string>

@@ -18,7 +18,7 @@ int main() {
     Image img = { BACKGROUND_DATA, BACKGROUND_WIDTH, BACKGROUND_HEIGHT, 1, BACKGROUND_FORMAT };
     const Texture2D background = LoadTextureFromImage(img);
 
-    //const Texture2D background = LoadTexture("../src/background.png");
+    // const Texture2D background = LoadTexture("../src/background.png");
 
     {
         Game game;
@@ -58,7 +58,7 @@ int main() {
                     state = State::Lobby;
                 }
 
-                if (!game.isPaused() && !game.isGameOver()) {
+                if (!game.isPaused() && !game.isGameOver() && !game.isWin()) {
                     timer += GetFrameTime();
                     if (timer >= tick) {
                         game.update();
@@ -66,9 +66,10 @@ int main() {
                     }
                 }
 
-                if (game.isGameOver()) {
+                if (game.isGameOver() || game.isWin()) {
                     updateBestScore(game, bestScore);
                 }
+                
             }
 
             BeginDrawing();

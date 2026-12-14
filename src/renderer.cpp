@@ -132,7 +132,7 @@ void Renderer::drawInfo(const Game& game, int curRec, int newRec) {
         DrawRectangle(mv_x, mv_y, fieldW, fieldH, Fade(BLACK, 0.6f));
         if (newRec > curRec) {
             const char* line1 = "GAME OVER";
-            const char* line2 = TextFormat("NEW RECORD! - %d", newRec);
+            const char* line2 = TextFormat("NEW RECORD - %d", newRec);
             const char* line3 = "Press R to restart";
 
             int text1 = MeasureText(line1, 50);
@@ -149,14 +149,20 @@ void Renderer::drawInfo(const Game& game, int curRec, int newRec) {
             int text1 = MeasureText(line1, 50);
             int text2 = MeasureText(line2, 24);
 
-            DrawText(line1, centerX - text1 / 2, centerY - 30, 50, WHITE);
-            DrawText(line2, centerX - text2 / 2, centerY + 35, 24, WHITE);
+            DrawText(line1, centerX - text1 / 2, centerY - 40, 50, WHITE);
+            DrawText(line2, centerX - text2 / 2, centerY + 15, 24, WHITE);
         }
     }else if (game.isPaused()) {
         DrawRectangle(mv_x, mv_y, fieldW, fieldH, Fade(BLACK, 0.6f));
         int text_1 = MeasureText("PAUSED", 50);
-        DrawText("PAUSED", centerX - text_1 / 2, centerY - 25, 50, WHITE);
+        DrawText("PAUSED", centerX - text_1 / 2, centerY - 40, 50, WHITE);
         int text_2 = MeasureText("Press P to continue", 24);
-        DrawText("Press P to continue", centerX - text_2 / 2, centerY + 40, 24, WHITE);
+        DrawText("Press P to continue", centerX - text_2 / 2, centerY + 15, 24, WHITE);
+    }else if (game.isWin()) {
+        DrawRectangle(mv_x, mv_y, fieldW, fieldH, Fade(BLACK, 0.6f));
+        int text_1 = MeasureText("YOU WIN", 50);
+        DrawText("YOU WIN", centerX - text_1 / 2, centerY - 40, 50, GOLD);
+        int text_2 = MeasureText("Press R to restart", 24);
+        DrawText("Press R to restart", centerX - text_2 / 2, centerY + 15, 24, WHITE);
     }
 }
