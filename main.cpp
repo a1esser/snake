@@ -25,7 +25,7 @@ int main() {
         Renderer renderer;
         State state = State::Lobby;
         bool shouldExit = false;
-        const double tick = 0.1;
+        const double tick = 0.15;
         double timer = 0;
         int bestScore = loadBestScore("../src/best.txt");
         int previousRecord = bestScore;
