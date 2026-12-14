@@ -2,7 +2,6 @@
 
 Game::Game() {
     score_ = 0;
-    level_ = 0;
 
     snake_.spawn();
 
@@ -12,7 +11,6 @@ Game::Game() {
 
 void Game::restart() {
     score_ = 0;
-    level_ = 0;
 
     snake_.spawn();
 
@@ -29,10 +27,15 @@ void Game::update() {
         return;
     }
 
+    if (field_.isWall(snake_.getNextPos())) {
+        gameOver_ = true;
+        return;
+    }
+
     bool hasEaten = field_.eatFoodAt(snake_.getNextPos());
     snake_.move(hasEaten);
 
-    if (!snake_.isLife() || field_.isWall(snake_.getPos())) {
+    if (!snake_.isLife()) {
         gameOver_ = true;
         return;
     }
@@ -94,5 +97,8 @@ int Game::getScore() const {
 //------------------------------------------------------------
 
 void Game::pause() {
+    if (isGameOver()) {
+        return;
+    }
     paused_ = !paused_;
 }

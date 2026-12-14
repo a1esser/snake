@@ -13,7 +13,9 @@ add_executable(snake
         src/renderer.hpp
         src/game.cpp
         src/game.hpp
-        src/base-types.hpp)
+        src/base-types.hpp
+        src/bestscore.cpp
+        src/bestscore.hpp)
 
 find_package(raylib REQUIRED)
 target_link_libraries(snake PRIVATE raylib)

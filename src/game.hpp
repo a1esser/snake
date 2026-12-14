@@ -30,7 +30,6 @@ private:
     Snake snake_;
 
     int score_;
-    int level_;
 
     bool gameOver_;
     bool paused_;
