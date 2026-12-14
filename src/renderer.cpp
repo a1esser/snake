@@ -104,7 +104,7 @@ void Renderer::drawInfo(const Game& game, int curRec, int newRec) {
 
     const int pad = 15;
     const int textTop = mv_y + 135;
-    const int textBottom = mv_y + 175 + 30 * 6 + 25;
+    const int textBottom = mv_y + 185 + 30 * 6 + 25;
 
     int boxX = x - pad;
     int boxY = textTop - pad;
@@ -119,13 +119,13 @@ void Renderer::drawInfo(const Game& game, int curRec, int newRec) {
     DrawText(TextFormat("Record: %d", curRec), x, mv_y + 70, 30, GOLD );
 
     DrawText(TextFormat("---Control---"), x, mv_y + 135, 30, LIGHTGRAY );
-    DrawText(TextFormat("Left: A"), x, mv_y + 165, 25, WHITE );
-    DrawText(TextFormat("Right: D"), x, mv_y + 165 + 30, 25, WHITE );
-    DrawText(TextFormat("Down: S"), x, mv_y + 165 + 30 * 2, 25, WHITE );
-    DrawText(TextFormat("Up: W"), x, mv_y + 165 + 30 * 3, 25, WHITE );
-    DrawText(TextFormat("Pause: P"), x, mv_y + 175 + 30 * 4, 25, YELLOW );
-    DrawText(TextFormat("Restart: R"), x, mv_y + 175 + 30 * 5, 25, YELLOW );
-    DrawText(TextFormat("Exit: Q"), x, mv_y + 175 + 30 * 6, 25, RED );
+    DrawText(TextFormat("Left: A"), x, mv_y + 175, 25, WHITE );
+    DrawText(TextFormat("Right: D"), x, mv_y + 175 + 30, 25, WHITE );
+    DrawText(TextFormat("Down: S"), x, mv_y + 175 + 30 * 2, 25, WHITE );
+    DrawText(TextFormat("Up: W"), x, mv_y + 175 + 30 * 3, 25, WHITE );
+    DrawText(TextFormat("Pause: P"), x, mv_y + 185 + 30 * 4, 25, YELLOW );
+    DrawText(TextFormat("Restart: R"), x, mv_y + 185 + 30 * 5, 25, YELLOW );
+    DrawText(TextFormat("Exit: Q"), x, mv_y + 185 + 30 * 6, 25, RED );
 
 
     if (game.isGameOver()) {

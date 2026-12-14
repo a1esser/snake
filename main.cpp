@@ -18,7 +18,7 @@ int main() {
     Image img = { BACKGROUND_DATA, BACKGROUND_WIDTH, BACKGROUND_HEIGHT, 1, BACKGROUND_FORMAT };
     const Texture2D background = LoadTextureFromImage(img);
 
-    // const Texture2D background = LoadTexture("../src/background.png");
+    //const Texture2D background = LoadTexture("../src/background.png");
 
     {
         Game game;
